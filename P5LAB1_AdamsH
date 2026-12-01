@@ -1,0 +1,80 @@
+
+# Hannah Adams
+# December 1, 2026
+# P5LAB
+# Change calculation and dispense based on user input
+import random
+
+
+def disperse_change(change):
+    print(f"Change owed as integer: ${change:.2f}")
+
+    change = round(change * 100)
+
+    # Calculate the number of dollars and coins
+    num_dollars = change // 100
+    change %= 100
+
+    num_quarters = change // 25
+    change %= 25
+
+    num_dimes = change // 10
+    change %= 10
+
+    num_nickels = change // 5
+    change %= 5
+
+    num_pennies = change
+
+    # Display change in singular or plural form
+    if num_dollars > 0:
+        if num_dollars == 1:
+            print(f"{num_dollars} dollar")
+        else:
+            print(f"{num_dollars} dollars")
+
+    if num_quarters > 0:
+        if num_quarters == 1:
+            print(f"{num_quarters} quarter")
+        else:
+            print(f"{num_quarters} quarters")
+
+    if num_dimes > 0:
+        if num_dimes == 1:
+            print(f"{num_dimes} dime")
+        else:
+            print(f"{num_dimes} dimes")
+
+    if num_nickels > 0:
+        if num_nickels == 1:
+            print(f"{num_nickels} nickel")
+        else:
+            print(f"{num_nickels} nickels")
+
+    if num_pennies > 0:
+        if num_pennies == 1:
+            print(f"{num_pennies} penny")
+        else:
+            print(f"{num_pennies} pennies")
+
+
+# Logic time below
+def main():
+    # Amount owed is generated here
+    amount_owed = round(random.uniform(0.01, 100.00), 2)
+    print(f"Amount owed: ${amount_owed:.2f}")
+
+    # User input and final calculation of change owed
+    money_in = float(input("How much will you put into the self check out? "))
+
+    if money_in < amount_owed:
+        print("Insufficient payment.")
+        return
+
+    change = round(money_in - amount_owed, 2)
+    print(f"Change owed: ${change:.2f}")
+
+    disperse_change(change)
+
+
+main()
